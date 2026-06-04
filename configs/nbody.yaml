@@ -1,0 +1,44 @@
+# configs/nbody.yaml
+# Configuration for N-body gravitational simulation experiments
+
+dataset: nbody
+task: position
+output_type: position
+
+# Model
+model: gnn          # 'gnn' or 'egnn'
+in_node_dim: 4      # N-body node features: velocity (3) + charge (1)
+hidden_dim: 64
+num_layers: 4
+out_dim: 3          # (x, y, z) position
+
+# Data
+n_train: 3000
+n_val: 2000
+n_test: 2000
+n_particles: 5
+t_out: 40
+batch_size: 100
+num_workers: 0
+
+# Training
+epochs: 500
+lr: 1.0e-3
+weight_decay: 1.0e-8
+lr_scheduler: cosine
+min_lr: 1.0e-6
+
+# REMUL
+lambda: 1.0         # equivariance loss weight (0.0 = vanilla GNN)
+K: 3                # number of random rotations per sample
+
+# Logging
+log_interval: 10
+wandb: false
+wandb_project: remul-nbody
+run_name: null
+
+# Misc
+seed: 42
+device: cuda
+save_dir: ./checkpoints

@@ -1,0 +1,44 @@
+# configs/qm9.yaml
+# Configuration for QM9 molecular property prediction experiments
+
+dataset: qm9
+task: scalar
+output_type: scalar
+
+# Model
+model: gnn          # 'gnn' or 'egnn'
+in_node_dim: 11     # QM9 node features (one-hot atom type 5 + charge + etc.)
+hidden_dim: 128
+num_layers: 4
+out_dim: 1
+
+# Data
+target_idx: 4       # 0=mu 1=alpha 2=homo 3=lumo 4=gap 5=r2 6=zpve 7=u0 8=u298 9=h298 10=g298 11=cv
+cutoff: 5.0         # radius graph cutoff in Angstroms
+batch_size: 96
+num_workers: 4
+data_root: ./data/qm9
+
+# Training
+epochs: 1000
+lr: 5.0e-4
+weight_decay: 1.0e-8
+lr_scheduler: plateau   # 'plateau' or 'cosine'
+lr_patience: 50
+lr_factor: 0.5
+min_lr: 1.0e-6
+
+# REMUL
+lambda: 1.0         # equivariance loss weight (0.0 = vanilla GNN)
+K: 3                # number of random rotations per sample
+
+# Logging
+log_interval: 10    # log every N epochs
+wandb: false
+wandb_project: remul-qm9
+run_name: null      # auto-generated if null
+
+# Misc
+seed: 42
+device: cuda        # 'cuda' or 'cpu'
+save_dir: ./checkpoints
